@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d12">
+<title>BUNAYYA CRYPTO TOOLS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d12;color:#e9f1f5;font-family:Arial,sans-serif}
+header{padding:20px;background:#101a20;border-bottom:1px solid #1d3430}
+.logo{font-size:22px;font-weight:bold;color:#21d69a}
+.logo span{color:white}
+header p{color:#899ba4;font-size:12px}
+nav{display:flex;gap:8px;padding:12px;overflow-x:auto;background:#0c141a}
+nav button{background:#17252b;color:#b9c9ce;border:0;padding:11px 14px;border-radius:9px;white-space:nowrap}
+nav button.active{background:#0b9d70;color:white}
+main{padding:15px;max-width:850px;margin:auto}
+h2{font-size:19px}
+.muted{color:#91a2ab;font-size:13px}
+.card{background:#111c23;border:1px solid #20332f;border-radius:13px;padding:16px;margin:12px 0}
+input{width:100%;padding:13px;background:#091219;border:1px solid #2b403e;border-radius:8px;color:white;margin:8px 0}
+button.action{background:#0b9d70;color:white;border:0;border-radius:8px;padding:12px 16px;font-weight:bold;cursor:pointer}
+button.secondary{background:#26363e;color:white;border:0;border-radius:8px;padding:11px}
+button:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#14242a;padding:13px;border-radius:10px}
+.stat strong{display:block;color:#21d69a;font-size:20px;margin-top:7px}
+.tool{display:none}
+.tool.active{display:block}
+.result{border-top:1px solid #26383b;padding:13px 0}
+.green{color:#24d99b}
+.red{color:#ff7373}
+a{color:#35dba6;text-decoration:none}
+footer{text-align:center;color:#70838b;padding:25px;font-size:12px}
+label{font-size:13px;color:#b8c9ce}
+.check{display:flex;align-items:center;gap:10px;margin:12px 0}
+.check input{width:auto;margin:0}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">BUNAYYA <span>CRYPTO TOOLS</span></div>
+ <p>Your crypto research and trading companion.</p>
+</header>
+
+<nav>
+ <button class="active" onclick="showTool('home',this)">Home</button>
+ <button onclick="showTool('scanner',this)">Token Scanner</button>
+ <button onclick="showTool('pnl',this)">PNL Calculator</button>
+ <button onclick="showTool('wallet',this)">Wallet Tracker</button>
+ <button onclick="showTool('safety',this)">Safety Checker</button>
+</nav>
+
+<main>
+<section id="home" class="tool active">
+ <h2>Welcome to Bunayya 👋</h2>
+ <p class="muted">Research smarter. Trade with more awareness.</p>
+ <div class="grid">
+  <div class="stat">Tools<strong>04</strong></div>
+  <div class="stat">Network<strong>Solana</strong></div>
+ </div>
+ <div class="card">
+  <h3>🔎 Token Scanner</h3>
+  <p class="muted">Search tokens and view available market data.</p>
+  <button class="action" onclick="showTool('scanner',document.querySelectorAll('nav button')[1])">Open Scanner</button>
+ </div>
+ <div class="card">
+  <h3>📊 PNL Calculator</h3>
+  <p class="muted">Calculate your trading profit or loss.</p>
+  <button class="action" onclick="showTool('pnl',document.querySelectorAll('nav button')[2])">Calculate PNL</button>
+ </div>
+ <div class="card">
+  <h3>🛡️ Token Safety</h3>
+  <p class="muted">Review important risk indicators before trading.</p>
+  <button class="action" onclick="showTool('safety',document.querySelectorAll('nav button')[4])">Check Token</button>
+ </div>
+</section>
+
+<section id="scanner" class="tool">
+ <h2>🔎 Solana Token Scanner</h2>
+ <p class="muted">Search by token name or contract address using DexScreener data.</p>
+ <input id="tokenQuery" placeholder="e.g. SOL or token address">
+ <button class="action" onclick="searchToken()">Search Token</button>
+ <div id="tokenResults"></div>
+</section>
+
+<section id="pnl" class="tool">
+ <h2>📊 PNL Calculator</h2>
+ <p class="muted">Enter your buy and sell prices.</p>
+ <label>Buy price ($)</label>
+ <input id="buy" type="number" step="any" placeholder="100">
+ <label>Sell price ($)</label>
+ <input id="sell" type="number" step="any" placeholder="150">
+ <label>Amount invested ($)</label>
+ <input id="amount" type="number" step="any" placeholder="50">
+ <button class="action" onclick="calculatePNL()">Calculate</button>
+ <div id="pnlResult" class="card" style="display:none"></div>
+</section>
+
+<section id="wallet" class="tool">
+ <h2>👛 Solana Wallet Tracker</h2>
+ <p class="muted">Open a wallet address on Solscan to inspect transactions and activity.</p>
+ <input id="walletAddress" placeholder="Enter Solana wallet address">
+ <button class="action" onclick="openWallet()">Explore Wallet</button>
+ <p class="muted">Wallet addresses are public. Never enter your seed phrase or private key.</p>
+</section>
+
+<section id="safety" class="tool">
+ <h2>🛡️ Token Safety Checklist</h2>
+ <p class="muted">Manually review these indicators. This is not an automated security audit.</p>
+ <div class="card">
+  <label class="check"><input type="checkbox"> Liquidity looks sufficient</label>
+  <label class="check"><input type="checkbox"> Top holders concentration checked</label>
+  <label class="check"><input type="checkbox"> Mint authority checked</label>
+  <label class="check"><input type="checkbox"> Freeze authority checked</label>
+  <label class="check"><input type="checkbox"> Contract address verified</label>
+  <label class="check"><input type="checkbox"> Trading volume looks genuine</label>
+  <button class="action" onclick="checkSafety()">Review Checklist</button>
+  <div id="safetyResult"></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ BUNAYYA CRYPTO TOOLS © 2026<br>
+ Built for crypto research and education.
+</footer>
+
+<script>
+function showTool(id,btn){
+ document.querySelectorAll('.tool').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+ if(btn) btn.classList.add('active');
+ window.scrollTo(0,0);
+}
+
+async function searchToken(){
+ const q=document.getElementById('tokenQuery').value.trim();
+ const out=document.getElementById('tokenResults');
+ if(!q){out.innerHTML='<p>Enter a token name or address.</p>';return;}
+ out.innerHTML='<p class="muted">Searching DexScreener...</p>';
+ try{
+  const response=await fetch('https://api.dexscreener.com/latest/dex/search?q='+encodeURIComponent(q));
+  if(!response.ok) throw new Error('API unavailable');
+  const data=await response.json();
+  const pairs=(data.pairs||[]).filter(p=>p.chainId==='solana').slice(0,12);
+  if(!pairs.length){out.innerHTML='<p>No Solana results found.</p>';return;}
+  out.innerHTML=pairs.map(p=>{
+   const price=Number(p.priceUsd||0);
+   const change=Number(p.priceChange?.h24||0);
+   return `<div class="card">
+    <b>${safe(p.baseToken?.name||'Unknown')} (${safe(p.baseToken?.symbol||'N/A')})</b>
+    <p>Price: $${price.toPrecision(6)}</p>
+    <p>Market cap: $${Number(p.marketCap||p.fdv||0).toLocaleString()}</p>
+    <p>Liquidity: $${Number(p.liquidity?.usd||0).toLocaleString()}</p>
+    <p>24h change: <span class="${change>=0?'green':'red'}">${change.toFixed(2)}%</span></p>
+    <p>24h volume: $${Number(p.volume?.h24||0).toLocaleString()}</p>
+    <p><a href="https://dexscreener.com/solana/${encodeURIComponent(p.pairAddress)}" target="_blank" rel="noopener">View on DexScreener ↗</a></p>
+   </div>`;
+  }).join('');
+ }catch(e){
+  out.innerHTML='<p class="red">Could not load results. Check your internet connection and try again.</p>';
+ }
+}
+
+function safe(s){
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function calculatePNL(){
+ const buy=Number(document.getElementById('buy').value);
+ const sell=Number(document.getElementById('sell').value);
+ const amount=Number(document.getElementById('amount').value);
+ const out=document.getElementById('pnlResult');
+ if(buy<=0||sell<0||amount<=0||!Number.isFinite(buy+sell+amount)){
+  alert('Enter valid numbers.');
+  return;
+ }
+ const units=amount/buy;
+ const value=units*sell;
+ const profit=value-amount;
+ const roi=(profit/amount)*100;
+ out.style.display='block';
+ out.innerHTML=`<h3>Trading Result</h3>
+ <p>Tokens bought: ${units.toFixed(6)}</p>
+ <p>Sell value: $${value.toFixed(2)}</p>
+ <h2 class="${profit>=0?'green':'red'}">${profit>=0?'Profit':'Loss'}: $${profit.toFixed(2)}</h2>
+ <p>ROI: <b>${roi.toFixed(2)}%</b></p>
+ <p class="muted">Excludes trading fees, slippage and network costs.</p>`;
+}
+
+function openWallet(){
+ const address=document.getElementById('walletAddress').value.trim();
+ if(!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(address)){
+  alert('Enter a valid-looking Solana wallet address.');
+  return;
+ }
+ window.open('https://solscan.io/account/'+encodeURIComponent(address),'_blank','noopener');
+}
+
+function checkSafety(){
+ const checks=[...document.querySelectorAll('#safety input[type=checkbox]')];
+ const count=checks.filter(c=>c.checked).length;
+ document.getElementById('safetyResult').innerHTML=
+ `<h3>${count} of 6 indicators reviewed</h3>
+ <p class="muted">These are checklist items, not proof that a token is safe. An unchecked item means more research is needed. Even checking all six cannot guarantee safety.</p>`;
+}
+</script>
+</body>
+</html>
